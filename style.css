@@ -1,0 +1,260 @@
+body{
+    margin:0;
+
+    background-image:url("fondo.jpg");
+    background-size:cover;
+    background-position:center;
+    background-attachment:fixed;
+
+    min-height:100vh;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    font-family:Georgia, serif;
+}
+
+.overlay{
+
+    background:rgba(0,0,0,0.45);
+
+    padding:30px;
+
+    border-radius:20px;
+
+    width:min(90%,700px);
+
+    box-sizing:border-box;
+
+    text-align:center;
+
+    color:white;
+}
+
+#titulo{
+    margin-bottom:25px;
+}
+
+#texto{
+
+    min-height:120px;
+
+    font-size:clamp(18px,3vw,26px);
+
+    line-height:1.7;
+
+    word-wrap:break-word;
+}
+
+button{
+
+    margin-top:20px;
+
+    padding:15px 25px;
+
+    border:none;
+
+    border-radius:12px;
+
+    cursor:pointer;
+
+    font-size:18px;
+
+    max-width:100%;
+}
+
+#estrellas{
+
+    position:fixed;
+    top:0;
+    left:0;
+
+    width:100%;
+    height:100%;
+
+    overflow:hidden;
+
+    pointer-events:none;
+}
+
+.estrella{
+
+    position:absolute;
+
+    width:4px;
+    height:4px;
+
+    background:white;
+
+    border-radius:50%;
+
+    box-shadow:0 0 10px white;
+
+    animation:caer 4s linear forwards;
+}
+
+@keyframes caer{
+
+    0%{
+        transform:translate(0,0);
+        opacity:1;
+    }
+
+    100%{
+        transform:translate(-400px,400px);
+        opacity:0;
+    }
+}
+
+.fade{
+
+    animation:fadeIn 1s ease;
+}
+
+@keyframes fadeIn{
+
+    from{
+        opacity:0;
+    }
+
+    to{
+        opacity:1;
+    }
+}
+
+#carta{
+
+    display:none;
+
+    margin-top:20px;
+
+    background:rgba(255,255,255,0.15);
+
+    padding:20px;
+
+    border-radius:15px;
+
+    color:white;
+
+    backdrop-filter:blur(5px);
+
+    animation:fadeIn 1s ease;
+}
+
+#cometa::before{
+
+    content:"";
+
+    position:absolute;
+
+    right:-6px;
+    top:-4px;
+
+    width:12px;
+    height:12px;
+
+    background:white;
+
+    border-radius:50%;
+
+    box-shadow:
+        0 0 10px white,
+        0 0 20px white,
+        0 0 40px white;
+
+}
+
+.estrella-brillo{
+
+    position:fixed;
+
+    width:2px;
+    height:2px;
+
+    border-radius:50%;
+
+    background:white;
+
+    pointer-events:none;
+
+    animation:parpadeo 3s infinite;
+
+}
+
+@keyframes parpadeo{
+
+    0%{
+        opacity:0.2;
+        transform:scale(1);
+    }
+
+    50%{
+        opacity:1;
+        transform:scale(1.8);
+    }
+
+    100%{
+        opacity:0.2;
+        transform:scale(1);
+    }
+
+}
+
+.particula{
+
+    position:fixed;
+	
+    color:white;
+
+    pointer-events:none;
+
+    animation:subir 5s linear forwards;
+
+}
+
+@keyframes subir{
+
+    0%{
+        opacity:0;
+        transform:translateY(0);
+    }
+
+    20%{
+        opacity:1;
+    }
+
+    100%{
+        opacity:0;
+        transform:translateY(-150px);
+    }
+
+}
+
+@media (max-width: 768px){
+
+    .overlay{
+
+        width:95%;
+
+        padding:20px;
+    }
+
+    #titulo{
+
+        font-size:30px;
+    }
+
+    #texto{
+
+        font-size:20px;
+        min-height:150px;
+    }
+
+    button{
+
+        width:100%;
+        font-size:18px;
+    }
+
+}
